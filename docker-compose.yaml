@@ -1,0 +1,10 @@
+services:
+  livox_driver:
+    build: .
+    container_name: livox_hap_driver
+    network_mode: "host"
+    privileged: true
+    stop_signal: SIGINT
+    volumes:
+      - ./config/HAP_config.json:/ws_livox/install/livox_ros_driver2/share/livox_ros_driver2/config/HAP_config.json:ro
+    command: ["ros2", "launch", "livox_ros_driver2", "msg_HAP_launch.py"]
